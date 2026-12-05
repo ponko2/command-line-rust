@@ -6,7 +6,7 @@ workflows:
     '.github/workflows/ci.yml':
         - 'actions/checkout@v7.0.1'
         - 'jdx/mise-action@v5.5.0'
-        - 'jdx/mr-boxington-action@v1.7.5'
+        - 'jdx/mr-boxington-action@v1.8.1'
         - 'tj-actions/changed-files@v47.0.6'
 dependencies:
     'actions/checkout@v7.0.1':
@@ -19,9 +19,9 @@ dependencies:
         commit: 'sha1-7e2b3c3d1450331892809a84e22e30e3f52c1e92'
         owner_id: 216188
         repo_id: 738284564
-    'jdx/mr-boxington-action@v1.7.5':
-        ref: 'v1.7.5'
-        commit: 'sha1-00e19edad7cad5629639829cac4076ef979148eb'
+    'jdx/mr-boxington-action@v1.8.1':
+        ref: 'v1.8.1'
+        commit: 'sha1-03efec5a4a796908e6d590288858f9781069173b'
         owner_id: 216188
         repo_id: 1345301886
     'tj-actions/changed-files@v47.0.6':
