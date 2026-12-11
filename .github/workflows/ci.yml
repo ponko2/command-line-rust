@@ -14,7 +14,6 @@ jobs:
     name: "Required Checks: CI"
     if: ${{ always() }}
     needs:
-      - changed-files
       - build
       - commitlint
       - hk
@@ -27,44 +26,8 @@ jobs:
         if: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
         run: exit 1
         shell: bash
-  changed-files:
-    name: Get changed files
-    if: ${{ github.event_name == 'pull_request' }}
-    runs-on: ubuntu-slim
-    timeout-minutes: 15
-    permissions:
-      contents: read
-    outputs:
-      # reference: https://github.com/tj-actions/changed-files#outputs-
-      rust: ${{ steps.changed-files.outputs.rust_any_modified == 'true' }}
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7.0.1
-        with:
-          fetch-depth: 50 # Assume PRs are less than 50 commits
-          persist-credentials: true
-      - name: Get relevant files changed per group
-        id: changed-files
-        uses: tj-actions/changed-files@v47.0.6
-        with:
-          files_yaml: |
-            common: &common
-              - .github/workflows/ci.yml
-            dependencies: &dependencies
-              - mise.lock
-              - mise.toml
-            rust:
-              - *common
-              - *dependencies
-              - "**/*.rs"
-              - "**/Cargo.toml"
-              - Cargo.lock
-              - rust-toolchain.toml
   build:
     name: Build
-    if: ${{ always() && !failure() && !cancelled() &&
-      (needs.changed-files.result == 'skipped' || needs.changed-files.outputs.rust == 'true') }}
-    needs: changed-files
     runs-on: ubuntu-26.04
     timeout-minutes: 60
     permissions:
@@ -121,9 +84,6 @@ jobs:
         shell: bash
   shear:
     name: Shear
-    if: ${{ always() && !failure() && !cancelled() &&
-      (needs.changed-files.result == 'skipped' || needs.changed-files.outputs.rust == 'true') }}
-    needs: changed-files
     runs-on: ubuntu-26.04
     timeout-minutes: 60
     permissions:
@@ -140,9 +100,6 @@ jobs:
         shell: bash
   test:
     name: Test
-    if: ${{ always() && !failure() && !cancelled() &&
-      (needs.changed-files.result == 'skipped' || needs.changed-files.outputs.rust == 'true') }}
-    needs: changed-files
     runs-on: ubuntu-26.04
     timeout-minutes: 60
     permissions:
