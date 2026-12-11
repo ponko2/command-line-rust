@@ -15,14 +15,9 @@ jobs:
     if: ${{ always() }}
     needs:
       - changed-files
-      - jactionlint
       - build
-      - clippy
       - commitlint
-      - editorconfig
-      - oxfmt
-      - rustfmt
-      - ryl
+      - hk
       - shear
       - test
     runs-on: ubuntu-slim
@@ -41,9 +36,7 @@ jobs:
       contents: read
     outputs:
       # reference: https://github.com/tj-actions/changed-files#outputs-
-      jactionlint: ${{ steps.changed-files.outputs.jactionlint_any_modified == 'true' }}
       rust: ${{ steps.changed-files.outputs.rust_any_modified == 'true' }}
-      ryl: ${{ steps.changed-files.outputs.ryl_any_modified == 'true' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -60,11 +53,6 @@ jobs:
             dependencies: &dependencies
               - mise.lock
               - mise.toml
-            jactionlint:
-              - *dependencies
-              - "**/action.{yaml,yml}"
-              - ".github/workflows/*.{yaml,yml}"
-              - .github/jactionlint.yaml
             rust:
               - *common
               - *dependencies
@@ -72,37 +60,6 @@ jobs:
               - "**/Cargo.toml"
               - Cargo.lock
               - rust-toolchain.toml
-            ryl:
-              - *common
-              - *dependencies
-              - "**/*.{yaml,yml}"
-              - .ryl.toml
-  jactionlint:
-    name: jactionlint
-    if: ${{ always() && !failure() && !cancelled() &&
-      (needs.changed-files.result == 'skipped' || needs.changed-files.outputs.jactionlint == 'true') }}
-    needs: changed-files
-    runs-on: ubuntu-26.04
-    timeout-minutes: 60
-    permissions:
-      contents: read
-    env:
-      MISE_ENABLE_TOOLS: jactionlint,shellcheck
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-      - name: Set up mise
-        uses: jdx/mise-action@v5.6.0
-        with:
-          cache_key_prefix: mise-v1-${{ github.job }}
-      - name: Run jactionlint
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          JACTIONLINT_ONLINE: 1
-        run: jactionlint --format=github --color --strict-exit
-        shell: bash
   build:
     name: Build
     if: ${{ always() && !failure() && !cancelled() &&
@@ -122,25 +79,6 @@ jobs:
       - name: Run Build
         run: mbx build --locked
         shell: bash
-  clippy:
-    name: Clippy
-    if: ${{ always() && !failure() && !cancelled() &&
-      (needs.changed-files.result == 'skipped' || needs.changed-files.outputs.rust == 'true') }}
-    needs: changed-files
-    runs-on: ubuntu-26.04
-    timeout-minutes: 60
-    permissions:
-      contents: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-      - name: Set up mr boxington
-        uses: jdx/mr-boxington-action@v1.10.0
-      - name: Run Clippy
-        run: mbx clippy -- -D warnings
-        shell: bash
   commitlint:
     name: commitlint
     if: ${{ github.event_name == 'pull_request' }}
@@ -148,8 +86,6 @@ jobs:
     timeout-minutes: 60
     permissions:
       contents: read
-    env:
-      MISE_ENABLE_TOOLS: npm:@commitlint/cli
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -159,22 +95,18 @@ jobs:
           persist-credentials: false
       - name: Set up mise
         uses: jdx/mise-action@v5.6.0
-        with:
-          cache_key_prefix: mise-v1-${{ github.job }}
       - name: Validate all commits from PR
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: commitlint --from "$BASE_SHA" --to "$HEAD_SHA" --verbose
         shell: bash
-  editorconfig:
-    name: EditorConfig
+  hk:
+    name: hk
     runs-on: ubuntu-26.04
     timeout-minutes: 60
     permissions:
       contents: read
-    env:
-      MISE_ENABLE_TOOLS: editorconfig-checker
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -182,73 +114,10 @@ jobs:
           persist-credentials: false
       - name: Set up mise
         uses: jdx/mise-action@v5.6.0
-        with:
-          cache_key_prefix: mise-v1-${{ github.job }}
-      - name: Run EditorConfig checker
-        run: editorconfig-checker
-        shell: bash
-  oxfmt:
-    name: Oxfmt
-    runs-on: ubuntu-26.04
-    timeout-minutes: 60
-    permissions:
-      contents: read
-    env:
-      MISE_ENABLE_TOOLS: oxfmt
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-      - name: Set up mise
-        uses: jdx/mise-action@v5.6.0
-        with:
-          cache_key_prefix: mise-v1-${{ github.job }}
-      - name: Run Oxfmt
-        run: oxfmt --check
-        shell: bash
-  rustfmt:
-    name: rustfmt
-    if: ${{ always() && !failure() && !cancelled() &&
-      (needs.changed-files.result == 'skipped' || needs.changed-files.outputs.rust == 'true') }}
-    needs: changed-files
-    runs-on: ubuntu-26.04
-    timeout-minutes: 60
-    permissions:
-      contents: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-      - name: Run rustfmt
-        run: cargo fmt --check
-        shell: bash
-  ryl:
-    name: ryl
-    if: ${{ always() && !failure() && !cancelled() &&
-      (needs.changed-files.result == 'skipped' || needs.changed-files.outputs.ryl == 'true') }}
-    needs: changed-files
-    runs-on: ubuntu-26.04
-    timeout-minutes: 60
-    permissions:
-      contents: read
-    env:
-      MISE_ENABLE_TOOLS: aqua:owenlamont/ryl
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7.0.1
-        with:
-          persist-credentials: false
-      - name: Set up mise
-        uses: jdx/mise-action@v5.6.0
-        with:
-          cache_key_prefix: mise-v1-${{ github.job }}
-      - name: Run ryl
-        run: ryl --format=github --strict .
-        shell: bash
-      - name: Run ryl format
-        run: ryl format --check --output-format=github .
+      - name: Set up mr boxington
+        uses: jdx/mr-boxington-action@v1.10.0
+      - name: Run hk
+        run: hk check --all --github-annotations
         shell: bash
   shear:
     name: Shear
@@ -259,8 +128,6 @@ jobs:
     timeout-minutes: 60
     permissions:
       contents: read
-    env:
-      MISE_ENABLE_TOOLS: cargo:cargo-shear,cargo-binstall,mr-boxington
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -268,8 +135,6 @@ jobs:
           persist-credentials: false
       - name: Set up mise
         uses: jdx/mise-action@v5.6.0
-        with:
-          cache_key_prefix: mise-v1-${{ github.job }}
       - name: Run Shear
         run: cargo shear --deny-warnings
         shell: bash
@@ -282,8 +147,6 @@ jobs:
     timeout-minutes: 60
     permissions:
       contents: read
-    env:
-      MISE_ENABLE_TOOLS: cargo:cargo-nextest,cargo-binstall
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
@@ -291,8 +154,6 @@ jobs:
           persist-credentials: false
       - name: Set up mise
         uses: jdx/mise-action@v5.6.0
-        with:
-          cache_key_prefix: mise-v1-${{ github.job }}
       - name: Set up mr boxington
         uses: jdx/mr-boxington-action@v1.10.0
       - name: Set test permissions
