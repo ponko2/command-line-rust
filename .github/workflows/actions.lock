@@ -7,7 +7,6 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'jdx/mise-action@v5.6.0'
         - 'jdx/mr-boxington-action@v1.10.0'
-        - 'tj-actions/changed-files@v47.0.6'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
@@ -24,8 +23,3 @@ dependencies:
         commit: 'sha1-3f106fb3da31d787c9c05b5b3fdb3f9b4ffca0b6'
         owner_id: 216188
         repo_id: 1345301886
-    'tj-actions/changed-files@v47.0.6':
-        ref: 'v47.0.6'
-        commit: 'sha1-9426d40962ed5378910ee2e21d5f8c6fcbf2dd96'
-        owner_id: 67116787
-        repo_id: 344672439
