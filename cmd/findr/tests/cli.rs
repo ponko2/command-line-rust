@@ -22,7 +22,7 @@ fn gen_bad_file() -> String {
 #[test]
 fn skips_bad_dir() -> Result<()> {
     let bad = gen_bad_file();
-    let expected = format!("{}: .* [(]os error [23][)]", &bad);
+    let expected = format!("{}: i/o error for operation", &bad);
     cargo_bin_cmd!()
         .arg(&bad)
         .assert()
@@ -269,6 +269,6 @@ fn unreadable_dir() -> Result<()> {
     assert_eq!(lines.len(), 17);
 
     let stderr = String::from_utf8(out.stderr.clone())?;
-    assert!(stderr.contains("cant-touch-this: Permission denied"));
+    assert!(stderr.contains("cant-touch-this: i/o error for operation"));
     Ok(())
 }
