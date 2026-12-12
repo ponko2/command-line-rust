@@ -18,7 +18,7 @@ sysinfo = { version = "0.40.5", features = ["system"], default-features = false 
 tabled = { version = "0.22.0", features = ["derive"], default-features = false }
 tempfile = { version = "3.27.0", default-features = false }
 uzers = { version = "0.12.2", default-features = false }
-walkdir = "3.0.0"
+walkdir = "3.1.0"
 
 [workspace.package]
 edition = "2024"
