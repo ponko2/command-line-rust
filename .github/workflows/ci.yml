@@ -80,6 +80,9 @@ jobs:
       - name: Set up mr boxington
         uses: jdx/mr-boxington-action@v1.10.0
       - name: Run hk
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          JACTIONLINT_ONLINE: 1
         run: hk check --all --github-annotations
         shell: bash
   shear:
