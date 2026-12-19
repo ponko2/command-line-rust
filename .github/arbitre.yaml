@@ -1,6 +1,6 @@
 profile: pedantic
-rules:
-  secrets-outside-env:
-    level: warn
-    allow:
-      - CACHIX_AUTH_TOKEN
+required-checks:
+  - branches: [main]
+    events: [merge_group, pull_request]
+    name: "Required Checks: CI"
+strict-exit: true
