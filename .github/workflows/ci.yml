@@ -38,7 +38,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Set up mr boxington
-        uses: jdx/mr-boxington-action@v1.10.0
+        uses: jdx/mr-boxington-action@v1.10.1
       - name: Run Build
         run: mbx build --locked
         shell: bash
@@ -78,7 +78,7 @@ jobs:
       - name: Set up mise
         uses: jdx/mise-action@v5.6.2
       - name: Set up mr boxington
-        uses: jdx/mr-boxington-action@v1.10.0
+        uses: jdx/mr-boxington-action@v1.10.1
       - name: Run hk
         env:
           ARBITRE_ONLINE: 1
@@ -115,7 +115,7 @@ jobs:
       - name: Set up mise
         uses: jdx/mise-action@v5.6.2
       - name: Set up mr boxington
-        uses: jdx/mr-boxington-action@v1.10.0
+        uses: jdx/mr-boxington-action@v1.10.1
       - name: Set test permissions
         run: ./cmd/lsr/set-test-perms.sh ./cmd/lsr
         shell: bash
