@@ -57,7 +57,7 @@ jobs:
           filter: blob:none
           persist-credentials: false
       - name: Set up mise
-        uses: jdx/mise-action@v5.6.1
+        uses: jdx/mise-action@v5.6.2
       - name: Validate all commits from PR
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
@@ -76,7 +76,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Set up mise
-        uses: jdx/mise-action@v5.6.1
+        uses: jdx/mise-action@v5.6.2
       - name: Set up mr boxington
         uses: jdx/mr-boxington-action@v1.10.0
       - name: Run hk
@@ -97,7 +97,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Set up mise
-        uses: jdx/mise-action@v5.6.1
+        uses: jdx/mise-action@v5.6.2
       - name: Run Shear
         run: cargo shear --deny-warnings
         shell: bash
@@ -113,7 +113,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Set up mise
-        uses: jdx/mise-action@v5.6.1
+        uses: jdx/mise-action@v5.6.2
       - name: Set up mr boxington
         uses: jdx/mr-boxington-action@v1.10.0
       - name: Set test permissions
