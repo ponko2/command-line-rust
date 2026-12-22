@@ -2,9 +2,9 @@
 idiomatic_version_file_enable_tools = ["rust"]
 
 [tools]
-"aqua:owenlamont/ryl" = "latest"
 "cargo:cargo-nextest" = "latest"
 "cargo:cargo-shear" = "latest"
+"github:owenlamont/ryl" = "latest"
 "npm:@commitlint/cli" = "latest"
 arbitre = "latest"
 cargo-binstall = "latest"
