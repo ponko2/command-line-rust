@@ -277,12 +277,6 @@ url = "https://github.com/jdx/mr-boxington/releases/download/v2.5.1/mbx-x86_64-p
 signer = "sigstore-oidc:https://github.com/jdx/mr-boxington/.github/workflows/release.yml"
 repository_ids = { repository = "1340721957" }
 
-[[tools."npm:@commitlint/cli"]]
-version = "21.3.0"
-aube = { path = ".mise/locks/npm-commitlint-cli/21.3.0", digest = "sha256:aea905ccc29fcb54c761c99c4b8ec700704f1ede55991c06cb1aec2ea3f992cb" }
-backend = "npm:@commitlint/cli"
-specifiers = ["latest"]
-
 [[tools.oxfmt]]
 version = "0.82.0"
 aube = { path = ".mise/locks/oxfmt/0.82.0", digest = "sha256:e6bc909c647bae25cc737d11c27fdde46a28f36a1d1cfa1739a65a851677efcf" }
