@@ -15,7 +15,7 @@ jobs:
     if: ${{ always() }}
     needs:
       - build
-      - commitlint
+      - conventional-commits
       - hk
       - shear
       - test
@@ -42,8 +42,8 @@ jobs:
       - name: Run Build
         run: mbx build --locked
         shell: bash
-  commitlint:
-    name: commitlint
+  conventional-commits:
+    name: Conventional Commits
     if: ${{ github.event_name == 'pull_request' }}
     runs-on: ubuntu-26.04
     timeout-minutes: 60
@@ -62,7 +62,8 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: commitlint --from "$BASE_SHA" --to "$HEAD_SHA" --verbose
+          HK_GITHUB_ANNOTATIONS: 0
+        run: hk run commit-msg --from-ref "$BASE_SHA" --to-ref "$HEAD_SHA"
         shell: bash
   hk:
     name: hk
@@ -83,7 +84,7 @@ jobs:
         env:
           ARBITRE_ONLINE: 1
           GITHUB_TOKEN: ${{ github.token }}
-        run: hk check --all --github-annotations
+        run: hk check --all
         shell: bash
   shear:
     name: Shear
